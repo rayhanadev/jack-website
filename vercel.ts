@@ -2,6 +2,11 @@ import { type VercelConfig, routes } from "@vercel/config/v1";
 
 export const config: VercelConfig = {
   headers: [
+    routes.cacheControl("/_vercel/image(.*)", {
+      public: true,
+      maxAge: "1y",
+      immutable: true,
+    }),
     routes.cacheControl("/_astro/(.*)", {
       public: true,
       maxAge: "1y",
